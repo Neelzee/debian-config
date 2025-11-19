@@ -1,0 +1,24 @@
+if [[ -z ${PROJECT_FOLDER+x} ]]; then
+  PROJECT_FOLDER="$HOME/project"
+fi
+
+if [[ -z ${CONFIG_FILE+x} ]]; then
+  CONFIG_FILE="$HOME/.nmf_config"
+fi
+
+if [[ -z ${EMAIL+x} ]]; then
+  EMAIL="nils.fitjar@tryg.no"
+fi
+
+if [[ -z ${VIM_ENABLED+x} ]]; then
+  VIM_ENABLED=true
+fi
+
+if [[ -z ${TMUX_ENABLED+x} ]]; then
+  TMUX_ENABLED=true
+fi
+
+if [[ -z ${AUTH+x} ]]; then
+  AUTH=false
+fi
+

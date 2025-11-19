@@ -1,0 +1,17 @@
+source "$(dirname "$0")/../../consts"
+
+ssh_setup() {
+  printf "Setting up SSH key"
+  ssh-keygen -t ed25519 -C "$EMAIL" || (echo_err_exit "Failed running ssh-keygen")
+  eval "$(ssh-agent -s)" || (echo_err_exit "Failed ssh-agent -s")
+  ssh-add ~/.ssh/id_ed25519 || (echo_err_exit "Failed ssh-add")
+  (cat ~/.ssh/id_ed25519.pub | xclip -selection clipboard) || (echo_err_exit "Failed ssh-add")
+  echo_info "Copied id_ed25519.pub to clipboard"
+}
+
+git_setup() {
+  for repo in "${authd_git_repos[@]}"; do
+    name=$(get_git_name "$repo")
+    git clone "$repo" "$PROJECT_FOLDER/$name"
+  done 
+}

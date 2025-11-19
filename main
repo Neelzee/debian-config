@@ -1,0 +1,20 @@
+#!/bin/bash
+
+set -euo pipefail
+
+source "$(dirname "$0")/lib/consts"
+source "$(dirname "$0")/lib/mkAlias"
+source "$(dirname "$0")/lib/utils"
+source "$(dirname "$0")/lib/sysCheck"
+source "$(dirname "$0")/lib/install"
+source "$(dirname "$0")/lib/repos"
+source "$(dirname "$0")/lib/deps"
+source "$(dirname "$0")/aliases"
+
+main() {
+  touch "$CONFIG_FILE"
+  mkdir -p "$PROJECT_FOLDER"
+  check_sys
+}
+
+main

@@ -1,0 +1,3 @@
+sdkman_install() {
+ eval "curl -s "https://get.sdkman.io" | bash"
+}

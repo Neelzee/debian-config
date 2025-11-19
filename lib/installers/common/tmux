@@ -1,0 +1,9 @@
+make_tmux() {
+  git clone https://github.com/tmux/tmux.git "$PROJECT_FOLDER/tmux"
+  pushd .
+  cd "$PROJECT_FOLDER/tmux/src"
+  sh ./autogen.sh
+  ./configure && make
+  sudo make install
+  popd
+}

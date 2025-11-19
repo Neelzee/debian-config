@@ -1,0 +1,18 @@
+source "$(dirname "$0")/consts"
+
+alias_setup() {
+  while read p; do
+    echo "$p" >> "$CONFIG_FILE"
+  done <"$(dirname "$0")/../aliases"
+
+  for key in "${!authd_git_repos_aliases[@]}"; do
+    val="${authd_git_repos_aliases[${key}]}"
+    IFS=';' read -ra ADDR <<< "$val"
+    for v in "${ADDR[@]}"
+    do
+      echo "alias $v='cd $PROJECT_FOLDER/$key'" >> "$CONFIG_FILE"
+        v=$(echo "$v" | tr - _)
+      echo "export $v='$PROJECT_FOLDER/$key'" >> "$CONFIG_FILE"
+    done
+  done
+}

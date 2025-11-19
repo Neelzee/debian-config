@@ -1,0 +1,8 @@
+make_vim() {
+  git clone https://github.com/vim/vim.git "$PROJECT_FOLDER/vim"
+  pushd .
+  cd "$PROJECT_FOLDER/vim/src"
+  make reconfig
+  sudo make install
+  popd
+}

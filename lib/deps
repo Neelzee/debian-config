@@ -1,0 +1,39 @@
+#!/bin/bash
+
+debian_deps=(
+  "git"
+  "make"
+  "unzip"
+  "zip"
+  "xclip"
+  "curl"
+)
+
+tmux_deps=(
+  "git"
+  "make"
+  "clang"
+  "bison"
+  "pkg-config"
+  "libncurses-dev"
+  "libevent-dev"
+)
+
+vim_deps=(
+  "git"
+  "make"
+  "clang"
+  "libtool-bin"
+  "libxt-dev"
+  "libgtk-3-dev"
+)
+
+nvm_deps=(
+  "curl"
+)
+
+sdkman_deps=(
+  "zip"
+  "unzip"
+  "curl"
+)

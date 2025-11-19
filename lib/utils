@@ -1,0 +1,31 @@
+echo_info() {
+  local output
+  output"$1"
+  echo "[INFO] $1"
+}
+
+echo_err() {
+  local output
+  output"$1"
+  >&2 echo "[ERROR] $1"
+}
+
+echo_err_exit() {
+  echo_err "$1"
+  exit 1
+}
+
+get_git_name() {
+  local url
+  url="$1"
+  IFS='/' read -ra urls <<< "$url"
+  local name
+  name="${urls[-1]}"
+  echo "${name%.git}"
+}
+
+curl_install() {
+  local cmd
+  cmd="$1"
+  eval cmd
+}

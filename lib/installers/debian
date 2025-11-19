@@ -1,0 +1,52 @@
+source "$(dirname "$0")/../utils"
+source "$(dirname "$0")/../consts"
+source "$(dirname "$0")/common/git"
+
+debian_install() {
+  dependency_install
+  if [[ "$AUTH" == "true" ]]; then
+    ssh_setup
+  fi
+  alias_setup
+  git_setup
+  if [[ "$TMUX_ENABLED" == "true" ]]; then
+  debian_tmux_deps
+    make_tmux
+  fi
+
+  if [[ "$VIM_ENABLED" == "true" ]]; then
+    debian_vim_deps
+    make_vim
+  fi
+
+  nvm_install
+  sdkman_install
+}
+
+debian_tmux_deps() {
+  for dep in "${tmux_deps[@]}"
+  do
+    sudo apt-get install "$dep"
+  done
+}
+
+debian_vim_deps() {
+  for dep in "${vim_deps[@]}"
+  do
+    sudo apt-get install "$dep"
+  done
+}
+
+debian_nvm_deps() {
+  for dep in "${nvm_deps[@]}"
+  do
+    sudo apt-get install "$dep"
+  done
+}
+
+dependency_install() {
+  for dep in "${debian_deps[@]}"
+  do
+    sudo apt-get install "$dep"
+  done
+}

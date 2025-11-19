@@ -1,0 +1,7 @@
+declare -A aliases
+aliases["clear"]="clear -x"
+aliases[".."]="cd .."
+aliases["..."]="cd ../.."
+aliases["home"]="cd ~"
+aliases["clip"]="xclip -selection clipboard"
+aliases["rand"]="tr -dc A-Za-z0-9 </dev/urandom | head -c 64; echo"

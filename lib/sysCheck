@@ -1,0 +1,20 @@
+source "$(dirname "$0")/installers/debian"
+
+check_sys() {
+  local ubuntu
+  ubuntu=is_ubuntu
+  if [[ $ubuntu -eq 0 ]]; then
+    debian_install
+  else
+    echo_err "Unknown system"
+  exit 1
+  fi
+}
+
+is_ubuntu() {
+  $(cat /etc/*release | grep "Ubuntu")
+  if [[ $? -ne 0 ]]; then
+    return 1
+  fi
+  return 0
+}
